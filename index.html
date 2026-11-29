@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f766e"><meta name="mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>html,body{margin:0}body{-webkit-text-size-adjust:100%}[hidden]{display:none!important}img{max-width:100%}:root{color-scheme:light}</style>
+<title>Piket Digital</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: satu kolom sempit (maks 640px), pita header hijau, enam tab di bawahnya, kartu putih berisi formulir dan daftar. */
+:root{
+  --bg:#eef3f2; --card:#ffffff; --fg:#10231f; --muted:#5a6f69; --line:#d9e3e0;
+  --accent:#0f766e; --accent-ink:#ffffff; --soft:#e3f2ef; --field:#f8fbfa;
+  --ok-bg:#e1f5ea; --ok-fg:#166534; --warn-bg:#fdf1d6; --warn-fg:#8a4b06;
+  --info-bg:#dff0f7; --info-fg:#0b5a77; --bad-bg:#fde4e4; --bad-fg:#9b1c1c;
+  --head-bg:#0f766e; --head-fg:#ffffff; --shadow:0 1px 2px rgba(16,35,31,.06),0 4px 14px rgba(16,35,31,.05);
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0c1715; --card:#14231f; --fg:#e6f1ee; --muted:#9bb2ac; --line:#26403a;
+  --accent:#2dd4bf; --accent-ink:#04201c; --soft:#16322d; --field:#0f1d1a;
+  --ok-bg:#15392a; --ok-fg:#86e0ac; --warn-bg:#40300f; --warn-fg:#f3cd7a;
+  --info-bg:#12384a; --info-fg:#8fd3ee; --bad-bg:#43191a; --bad-fg:#f5a3a3;
+  --head-bg:#0b4f4a; --head-fg:#f2fffc; --shadow:none; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0c1715; --card:#14231f; --fg:#e6f1ee; --muted:#9bb2ac; --line:#26403a;
+  --accent:#2dd4bf; --accent-ink:#04201c; --soft:#16322d; --field:#0f1d1a;
+  --ok-bg:#15392a; --ok-fg:#86e0ac; --warn-bg:#40300f; --warn-fg:#f3cd7a;
+  --info-bg:#12384a; --info-fg:#8fd3ee; --bad-bg:#43191a; --bad-fg:#f5a3a3;
+  --head-bg:#0b4f4a; --head-fg:#f2fffc; --shadow:none; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.45}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{background:var(--head-bg);color:var(--head-fg);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px}
+header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+.logo svg{width:22px;height:22px}
+.ttl{flex:1;min-width:150px}
+.ttl h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.ttl p{margin:0;font-size:12px;opacity:.85}
+.datepill{font-size:12px;font-weight:700;padding:6px 12px;border:1px solid rgba(255,255,255,.4);border-radius:999px;white-space:nowrap}
+nav.tabs{background:var(--card);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;padding-top:6px;padding-bottom:6px}
+.tab{appearance:none;border:1px solid transparent;background:var(--soft);color:var(--muted);border-radius:8px;padding:7px 2px 6px;font:700 10px/1.15 var(--font);display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;min-width:0}
+.tab svg{width:17px;height:17px}
+.tab span{max-width:100%;text-align:center;overflow-wrap:anywhere}
+.tab[aria-selected="true"]{background:var(--card);color:var(--accent);border-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main.wrap{padding-block:16px 40px;display:flex;flex-direction:column;gap:12px}
+section.panel{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.card h2{margin:0;font-size:15px;font-weight:800}
+.card .sub{margin:2px 0 0;color:var(--muted);font-size:12px}
+.chead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.grid .full{grid-column:1/-1}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label,.lbl{font-size:12px;font-weight:700}
+.req{color:#d12e2e}
+input,select,textarea{width:100%;font:inherit;font-size:14px;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 11px;min-width:0}
+input[readonly]{background:var(--soft);font-weight:700;color:var(--muted)}
+textarea{resize:vertical;min-height:70px}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.8}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{appearance:none;font:700 11px var(--font);color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 11px;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.btn{appearance:none;border:0;border-radius:8px;background:var(--accent);color:var(--accent-ink);font:800 13px var(--font);padding:12px 14px;width:100%;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.print{background:#0a8f63;color:#fff}
+.btn.ghost{background:var(--card);color:var(--fg);border:1px solid var(--line);width:auto;padding:8px 12px;font-size:12px;font-weight:700}
+.btn.small{width:auto;padding:8px 14px;font-size:12px}
+.drop{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px dashed var(--line);border-radius:10px;padding:18px 12px;text-align:center;cursor:pointer;background:var(--field)}
+.drop:hover{border-color:var(--accent)}
+.drop .ico{width:44px;height:44px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center}
+.drop .ico svg{width:20px;height:20px}
+.drop b{font-size:13px}
+.drop small{color:var(--muted);font-size:11px}
+.drop img{max-width:100%;max-height:200px;border-radius:8px;display:block}
+.sched{display:flex;flex-direction:column;gap:8px}
+.srow{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.srow b{color:var(--accent);font-size:13px}
+.srow span{font-size:13px;overflow-wrap:anywhere}
+.srow input{padding:7px 9px}
+.srow.today{border-color:var(--accent);background:var(--soft)}
+.list{display:flex;flex-direction:column;gap:8px}
+.item{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
+.item .row1{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.item h3{margin:0;font-size:14px;font-weight:800;overflow-wrap:anywhere}
+.item .meta{color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.item p{margin:0;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}
+.item img{max-width:100%;max-height:220px;border-radius:8px;align-self:flex-start}
+.badge{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.b-ok{background:var(--ok-bg);color:var(--ok-fg)}
+.b-warn{background:var(--warn-bg);color:var(--warn-fg)}
+.b-info{background:var(--info-bg);color:var(--info-fg)}
+.b-bad{background:var(--bad-bg);color:var(--bad-fg)}
+.del{appearance:none;background:none;border:0;color:var(--muted);font:700 11px var(--font);cursor:pointer;padding:2px 0;text-decoration:underline;align-self:flex-start}
+.del.sure{color:#d12e2e}
+.empty{text-align:center;color:var(--muted);padding:14px 8px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.stat{border-radius:10px;padding:10px 4px;text-align:center;font-size:11px;font-weight:700}
+.stat b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+.filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:12px}
+.filters.one{grid-template-columns:1fr}
+.checks{border:1px solid var(--line);background:var(--field);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.checks label{display:flex;align-items:center;gap:9px;font-weight:700;font-size:13px}
+.checks input{width:18px;height:18px;padding:0;accent-color:var(--accent)}
+.hidden-tools{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+.hidden-tools[hidden]{display:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.note{font-size:12px;color:var(--muted)}
+/* Pratinjau laporan: kertas selalu putih agar sama dengan hasil cetak. */
+.paper{background:#fff;color:#111;border:1px solid var(--line);border-radius:12px;padding:18px;overflow-x:auto}
+.paper h4{margin:0}
+.rep-head{text-align:center;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:12px}
+.rep-head small{display:block;font-size:11px;letter-spacing:.06em;font-weight:700}
+.rep-head strong{display:block;font-size:17px}
+.rep-head span{font-size:11px;color:#444}
+.rep-title{text-align:center;margin:10px 0 14px;font-size:12.5px;font-weight:800;text-decoration:underline;text-transform:uppercase}
+.rep-title small{display:block;font-weight:400;text-decoration:none;text-transform:none;font-size:11.5px;color:#333;margin-top:2px}
+.rep-sec{background:#e2e8f0;border-left:4px solid #0f766e;padding:6px 10px;font-size:11.5px;font-weight:800;margin:14px 0 8px;text-transform:uppercase}
+.rep-none{font-size:11.5px;color:#666;padding-left:10px}
+.paper table{width:100%;border-collapse:collapse;font-size:11px;min-width:480px}
+.paper th,.paper td{border:1px solid #9aa5b1;padding:4px 6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.paper th{background:#f1f5f9}
+.rep-ev{border:1px solid #cbd5e1;padding:8px 10px;margin-bottom:8px;font-size:11.5px;break-inside:avoid}
+.rep-ev img{max-width:220px;max-height:160px;margin-top:6px;display:block}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;font-size:11.5px;margin-top:26px;min-width:420px}
+.sign .sp{height:56px}
+.sign u{font-weight:800}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:13px;font-weight:700;z-index:50;max-width:calc(100% - 32px);text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.toast[hidden]{display:none}
+@media (max-width:360px){.grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head><body>
+
+
+<header class="top">
+  <div class="wrap">
+    <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></div>
+    <div class="ttl"><h1>Piket Digital</h1><p>Sistem Pencatatan Piket Harian Sekolah</p></div>
+    <div class="datepill" id="datepill"></div>
+  </div>
+</header>
+<nav class="tabs" aria-label="Menu piket">
+  <div class="wrap" role="tablist" id="tabs"></div>
+</nav>
+
+<main class="wrap">
+
+<!-- 1. JADWAL & ABSEN -->
+<section class="panel" id="p-jadwal" role="tabpanel" hidden>
+  <div class="card">
+    <div class="chead"><div><h2>Absen Petugas Piket &amp; Foto Gerbang</h2><p class="sub">Catat kehadiran petugas piket beserta dokumentasi lapangan</p></div></div>
+    <form id="f-absen" class="grid" autocomplete="off">
+      <div class="field"><label for="a-tgl">Tanggal <span class="req">*</span></label><input type="date" id="a-tgl" required></div>
+      <div class="field"><label for="a-hari">Hari (Otomatis)</label><input id="a-hari" readonly></div>
+      <div class="field full"><label for="a-nama">Nama Guru Petugas Piket <span class="req">*</span></label><input id="a-nama" list="dl-guru" placeholder="Ketik nama guru piket..." required><datalist id="dl-guru"></datalist></div>
+      <div class="field"><label for="a-shift">Jam / Shift Piket</label>
+        <select id="a-shift"><option>06.30 - 14.30 (Pagi / Gerbang)</option><option>06.30 - 10.00 (Gerbang Pagi)</option><option>10.00 - 14.30 (Siang)</option><option>Sepanjang hari (Koordinator)</option></select></div>
+      <div class="field"><label for="a-status">Status Kehadiran</label>
+        <select id="a-status"><option>Hadir Piket</option><option>Izin</option><option>Sakit</option><option>Tukar Piket</option><option>Tidak Hadir</option></select></div>
+      <div class="field full"><span class="lbl">Foto Piket Gerbang / Sekolah (Kamera HP / Galeri)</span>
+        <label class="drop" id="drop-a" for="a-foto"></label>
+        <input type="file" id="a-foto" accept="image/*" hidden></div>
+      <div class="full"><button class="btn" type="submit">Simpan Absen Piket</button></div>
+    </form>
+  </div>
+  <div class="card">
+    <div class="chead"><div><h2>Jadwal Piket Mingguan (Senin - Sabtu)</h2><p class="sub" id="sched-sub">Ketuk tombol Ubah untuk menyesuaikan daftar petugas piket</p></div><button class="btn ghost" id="sched-btn" type="button">Ubah Jadwal</button></div>
+    <div class="sched" id="sched"></div>
+  </div>
+  <div class="card">
+    <div class="chead" style="margin-bottom:8px"><h2>Riwayat Absen Piket Terakhir</h2></div>
+    <div class="list" id="l-absen"></div>
+  </div>
+</section>
+
+<!-- 2. IZIN SISWA -->
+<section class="panel" id="p-izin" role="tabpanel" hidden>
+  <div class="card">
+    <div class="chead"><div><h2>Catat Ketidakhadiran &amp; Izin Siswa</h2><p class="sub">Pendataan harian siswa sakit, izin, alpha, atau pulang cepat</p></div></div>
+    <form id="f-izin" class="grid" autocomplete="off">
+      <div class="field"><label for="i-tgl">Tanggal <span class="req">*</span></label><input type="date" id="i-tgl" required></div>
+      <div class="field"><label for="i-status">Status <span class="req">*</span></label>
+        <select id="i-status"><option>Sakit</option><option>Izin</option><option>Alpha</option><option>Pulang Cepat</option></select></div>
+      <div class="field"><label for="i-nama">Nama Lengkap Siswa <span class="req">*</span></label><input id="i-nama" placeholder="Nama siswa..." required></div>
+      <div class="field"><label for="i-kelas">Kelas <span class="req">*</span></label><input id="i-kelas" placeholder="Contoh: IV-A" required></div>
+      <div class="field full"><span class="lbl">Keterangan / Alasan</span>
+        <div class="chips" data-target="i-ket"><button type="button" class="chip">Surat Orang Tua</button><button type="button" class="chip">Sakit di UKS</button><button type="button" class="chip">Keperluan Keluarga</button><button type="button" class="chip">Dispensasi</button></div>
+        <input id="i-ket" placeholder="Tuliskan keterangan izin atau penjemput..."></div>
+      <div class="full"><button class="btn" type="submit">Simpan Data Izin Siswa</button></div>
+    </form>
+  </div>
+  <div class="card filters"><input id="i-q" type="search" placeholder="Cari nama / kelas siswa..." aria-label="Cari siswa"><select id="i-f" aria-label="Filter status"><option value="">Semua Status</option><option>Sakit</option><option>Izin</option><option>Alpha</option><option>Pulang Cepat</option></select></div>
+  <div class="list" id="l-izin"></div>
+</section>
+
+<!-- 3. REKAP GURU -->
+<section class="panel" id="p-guru" role="tabpanel" hidden>
+  <div class="card">
+    <div class="chead"><div><h2>Catat Kehadiran Guru Harian</h2><p class="sub">Rekap kehadiran, keterlambatan, tugas luar, maupun izin guru</p></div></div>
+    <form id="f-guru" class="grid" autocomplete="off">
+      <div class="field"><label for="g-tgl">Tanggal <span class="req">*</span></label><input type="date" id="g-tgl" required></div>
+      <div class="field"><label for="g-jam">Jam Datang / Waktu</label><input type="time" id="g-jam"></div>
+      <div class="field full"><label for="g-nama">Nama Lengkap Guru / Tendik <span class="req">*</span></label><input id="g-nama" list="dl-guru" placeholder="Masukkan nama guru &amp; gelar..." required></div>
+      <div class="field"><label for="g-status">Status Kehadiran <span class="req">*</span></label>
+        <select id="g-status"><option>Hadir</option><option>Terlambat</option><option>Tugas Luar</option><option>Sakit</option><option>Izin</option><option>Tanpa Keterangan</option></select></div>
+      <div class="field"><label for="g-ket">Keterangan / Tugas Pengganti</label><input id="g-ket" placeholder="Opsional (misal: MGMP / Tugas kelas)"></div>
+      <div class="full"><button class="btn" type="submit">Simpan Kehadiran Guru</button></div>
+    </form>
+  </div>
+  <div class="stats" id="g-stats" aria-live="polite"></div>
+  <div class="card filters"><input id="g-q" type="search" placeholder="Cari nama guru..." aria-label="Cari guru"><select id="g-f" aria-label="Filter status"><option value="">Semua Status</option><option>Hadir</option><option>Terlambat</option><option>Tugas Luar</option><option>Sakit</option><option>Izin</option><option>Tanpa Keterangan</option></select></div>
+  <div class="list" id="l-guru"></div>
+</section>
+
+<!-- 4. BUKU TAMU -->
+<section class="panel" id="p-tamu" role="tabpanel" hidden>
+  <div class="card">
+    <div class="chead"><div><h2>Buku Tamu Digital Sekolah</h2><p class="sub">Catat tamu dinas, pengawas, orang tua, maupun tamu umum</p></div></div>
+    <form id="f-tamu" class="grid" autocomplete="off" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+      <div class="field full"><label for="t-tgl">Tanggal Kunjungan <span class="req">*</span></label><input type="date" id="t-tgl" required></div>
+      <div class="field"><label for="t-masuk">Jam Masuk</label><input type="time" id="t-masuk"></div>
+      <div class="field"><label for="t-keluar">Jam Keluar</label><input type="time" id="t-keluar"></div>
+      <div class="field full"><label for="t-nama">Nama Tamu <span class="req">*</span></label><input id="t-nama" placeholder="Nama lengkap tamu..." required></div>
+      <div class="field full"><label for="t-inst">Instansi / Asal / Jabatan <span class="req">*</span></label><input id="t-inst" placeholder="Contoh: Pengawas Dinas / Wali Murid" required></div>
+      <div class="field full"><span class="lbl">Keperluan Kunjungan <span class="req">*</span></span>
+        <div class="chips" data-target="t-perlu"><button type="button" class="chip">Kunjungan Pengawas</button><button type="button" class="chip">Dinas Pendidikan</button><button type="button" class="chip">Orang Tua / Wali</button><button type="button" class="chip">Tamu Umum</button></div>
+        <textarea id="t-perlu" placeholder="Tuliskan maksud dan tujuan kunjungan tamu..." required></textarea></div>
+      <div class="full"><button class="btn" type="submit">Simpan Buku Tamu</button></div>
+    </form>
+  </div>
+  <div class="card filters one"><input id="t-q" type="search" placeholder="Cari nama tamu, instansi, atau keperluan..." aria-label="Cari tamu"></div>
+  <div class="list" id="l-tamu"></div>
+</section>
+
+<!-- 5. KEJADIAN -->
+<section class="panel" id="p-kejadian" role="tabpanel" hidden>
+  <div class="card">
+    <div class="chead"><div><h2>Catatan Kejadian &amp; Dokumentasi</h2><p class="sub">Catat peristiwa penting harian (kunjungan pengawas, kegiatan, dll.)</p></div></div>
+    <form id="f-kej" class="grid" autocomplete="off">
+      <div class="field"><label for="k-tgl">Tanggal Kejadian <span class="req">*</span></label><input type="date" id="k-tgl" required></div>
+      <div class="field"><label for="k-hari">Hari (Otomatis)</label><input id="k-hari" readonly></div>
+      <div class="field full"><span class="lbl">Jenis / Judul Kejadian Penting <span class="req">*</span></span>
+        <div class="chips" data-target="k-judul"><button type="button" class="chip">Kunjungan Pengawas</button><button type="button" class="chip">Kunjungan Dinas</button><button type="button" class="chip">Kedisiplinan Siswa</button><button type="button" class="chip">Sarana Prasarana</button><button type="button" class="chip">Kegiatan Sekolah</button></div>
+        <input id="k-judul" placeholder="Pilih kategori di atas atau ketik judul kejadian..." required></div>
+      <div class="field full"><label for="k-uraian">Uraian Kejadian <span class="req">*</span></label><textarea id="k-uraian" placeholder="Jelaskan kronologi kejadian penting yang terjadi saat piket..." required></textarea></div>
+      <div class="field full"><label for="k-tindak">Penanganan / Tindak Lanjut</label><textarea id="k-tindak" placeholder="Langkah yang telah diambil atau catatan tindak lanjut..."></textarea></div>
+      <div class="field full"><span class="lbl">Foto Dokumentasi Kejadian (Kamera HP / Galeri)</span>
+        <label class="drop" id="drop-k" for="k-foto"></label>
+        <input type="file" id="k-foto" accept="image/*" hidden></div>
+      <div class="full"><button class="btn" type="submit">Simpan Catatan Kejadian</button></div>
+    </form>
+  </div>
+  <div class="card filters one"><input id="k-q" type="search" placeholder="Cari judul atau uraian kejadian..." aria-label="Cari kejadian"></div>
+  <div class="list" id="l-kej"></div>
+</section>
+
+<!-- 6. REKAP LAPORAN -->
+<section class="panel" id="p-laporan" role="tabpanel" hidden>
+  <div class="card">
+    <div class="chead"><div><h2>Pengaturan Rekap &amp; Cetak</h2><p class="sub">Laporan A4 portrait, disimpan sebagai berkas siap cetak</p></div><button class="btn ghost" id="kop-btn" type="button" aria-expanded="false">Kop &amp; Backup</button></div>
+    <div class="hidden-tools" id="kop" hidden>
+      <div class="field"><label for="s-nama">Nama Satuan Pendidikan / Sekolah</label><input id="s-nama"></div>
+      <div class="field"><label for="s-alamat">Alamat Sekolah</label><input id="s-alamat"></div>
+      <div class="two">
+        <div class="field"><label for="s-kepsek">Nama Kepala Sekolah</label><input id="s-kepsek"></div>
+        <div class="field"><label for="s-nipk">NIP Kepala Sekolah</label><input id="s-nipk"></div>
+        <div class="field"><label for="s-koor">Nama Koordinator Piket</label><input id="s-koor"></div>
+        <div class="field"><label for="s-nipc">NIP Koordinator Piket</label><input id="s-nipc"></div>
+      </div>
+      <button class="btn" id="kop-save" type="button">Simpan Identitas Kop Sekolah</button>
+      <div class="lbl">Cadangkan &amp; Pulihkan Data (JSON):</div>
+      <div class="two"><button class="btn ghost" id="bk-dl" type="button" style="width:100%">Unduh Backup (.JSON)</button><button class="btn ghost" id="bk-up" type="button" style="width:100%">Pulihkan File (.JSON)</button></div>
+      <input type="file" id="bk-file" accept=".json,application/json" hidden>
+      <p class="note" id="bk-note">Data tersimpan di peramban perangkat ini. Unduh backup secara berkala agar aman.</p>
+    </div>
+    <div class="grid" style="margin-top:12px">
+      <div class="field"><label for="r-bln">Bulan Laporan</label><select id="r-bln"></select></div>
+      <div class="field"><label for="r-thn">Tahun</label><select id="r-thn"></select></div>
+      <div class="field full"><span class="lbl">Bagian Data yang Ditampilkan &amp; Dicetak:</span>
+        <div class="checks">
+          <label><input type="checkbox" id="c-guru" checked> 1. Data Kehadiran Guru</label>
+          <label><input type="checkbox" id="c-tamu" checked> 2. Buku Tamu Sekolah</label>
+          <label><input type="checkbox" id="c-kej" checked> 3. Catatan Kejadian Penting &amp; Dokumentasi</label>
+          <label><input type="checkbox" id="c-abs" checked> 4. Absen Petugas Piket</label>
+          <label><input type="checkbox" id="c-izin" checked> 5. Izin &amp; Ketidakhadiran Siswa</label>
+        </div></div>
+      <div class="full"><button class="btn print" id="r-dl" type="button">Unduh Laporan Siap Cetak (A4)</button></div>
+      <p class="note full" id="r-note">Buka berkas hasil unduhan di peramban, lalu pilih Cetak atau Simpan sebagai PDF.</p>
+    </div>
+  </div>
+  <div class="paper" id="paper" aria-label="Pratinjau laporan"></div>
+</section>
+
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function(){
+'use strict';
+var KEY='piket-digital-v1';
+var HARI=['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+var BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+var TABS=[
+ ['jadwal','Jadwal &amp; Absen','<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/>'],
+ ['izin','Izin Siswa','<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11h5"/>'],
+ ['guru','Rekap Guru','<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'],
+ ['tamu','Buku Tamu','<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V22h16"/>'],
+ ['kejadian','Kejadian','<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>'],
+ ['laporan','Rekap Laporan','<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>']
+];
+var CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
+
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function pad(n){return n<10?'0'+n:''+n}
+function isoToday(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function nowTime(){var d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())}
+function parse(iso){var p=String(iso).split('-');return new Date(+p[0],+p[1]-1,+p[2])}
+function hariOf(iso){return iso?HARI[parse(iso).getDay()]:''}
+function fmt(iso){if(!iso)return '';var d=parse(iso);return d.getDate()+' '+BULAN[d.getMonth()]+' '+d.getFullYear()}
+function safeImg(u){return typeof u==='string'&&u.indexOf('data:image/')===0?u:''}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+
+var DEFAULT_SCHEDULE={Senin:'Budi Santoso, S.Pd., Rina Marlina, S.Pd.',Selasa:'Ahmad Fauzi, M.Pd., Dewi Sartika, S.Pd.',Rabu:'Hendra Wijaya, S.Pd., Nurul Hidayah, S.Pd.',Kamis:'Siti Rahmawati, S.Pd., Eko Prasetyo, S.Pd.',Jumat:'Dedi Kurniawan, S.Pd., Fitri Handayani, S.Pd.',Sabtu:'Tim Piket Bergilir & Koordinator'};
+var state=fresh();
+var memoryOnly=false;
+function fresh(){return {school:{nama:'',alamat:'',kepsek:'',nipk:'',koor:'',nipc:''},schedule:JSON.parse(JSON.stringify(DEFAULT_SCHEDULE)),absen:[],izin:[],guru:[],tamu:[],kejadian:[]}}
+function load(){
+  try{var raw=localStorage.getItem(KEY);if(raw){var d=JSON.parse(raw);state=merge(fresh(),d)}}catch(e){memoryOnly=true}
+}
+function merge(base,d){
+  if(!d||typeof d!=='object')return base;
+  ['absen','izin','guru','tamu','kejadian'].forEach(function(k){if(Array.isArray(d[k]))base[k]=d[k]});
+  if(d.school&&typeof d.school==='object'){Object.keys(base.school).forEach(function(k){if(typeof d.school[k]==='string')base.school[k]=d.school[k]})}
+  if(d.schedule&&typeof d.schedule==='object'){Object.keys(base.schedule).forEach(function(k){if(typeof d.schedule[k]==='string')base.schedule[k]=d.schedule[k]})}
+  return base;
+}
+function save(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));return true}
+  catch(e){
+    memoryOnly=true;
+    toast('Penyimpanan penuh atau diblokir. Unduh backup agar data tidak hilang.');
+    return false;
+  }
+}
+var toastT;
+function toast(msg){var t=$('#toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},2600)}
+
+/* ---------- tabs ---------- */
+function buildTabs(){
+  $('#tabs').innerHTML=TABS.map(function(t){
+    return '<button class="tab" role="tab" type="button" data-tab="'+t[0]+'" id="tab-'+t[0]+'" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+t[2]+'</svg><span>'+t[1]+'</span></button>';
+  }).join('');
+  $('#tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(b)show(b.dataset.tab,true)});
+}
+function show(name,push){
+  if(!TABS.some(function(t){return t[0]===name}))name='jadwal';
+  TABS.forEach(function(t){
+    var on=t[0]===name;
+    $('#p-'+t[0]).hidden=!on;
+    $('#tab-'+t[0]).setAttribute('aria-selected',on?'true':'false');
+  });
+  if(push&&location.hash!=='#'+name){try{location.hash=name}catch(e){}}
+  if(name==='laporan')renderReport();
+}
+window.addEventListener('hashchange',function(){show(location.hash.slice(1),false)});
+
+/* ---------- photo ---------- */
+var photos={a:'',k:''};
+function dropHtml(key){
+  var u=photos[key];
+  if(u)return '<img src="'+u+'" alt="Foto terpilih"><small>Ketuk untuk mengganti foto</small>';
+  return '<span class="ico">'+CAM+'</span><b>'+(key==='a'?'Ketuk untuk Ambil Foto Piket Gerbang':'Ketuk untuk Ambil Foto Dokumentasi')+'</b><small>'+(key==='a'?'Otomatis dikompres agar ringan di memori HP':'Otomatis dikompres agar ringan &amp; siap cetak di laporan')+'</small>';
+}
+function renderDrops(){$('#drop-a').innerHTML=dropHtml('a');$('#drop-k').innerHTML=dropHtml('k')}
+function compress(file){
+  return new Promise(function(res,rej){
+    var fr=new FileReader();
+    fr.onerror=function(){rej(new Error('read'))};
+    fr.onload=function(){
+      var img=new Image();
+      img.onerror=function(){rej(new Error('img'))};
+      img.onload=function(){
+        var max=900,w=img.width,h=img.height,s=Math.min(1,max/Math.max(w,h));
+        var c=document.createElement('canvas');c.width=Math.round(w*s);c.height=Math.round(h*s);
+        c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+        res(c.toDataURL('image/jpeg',0.65));
+      };
+      img.src=fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+function bindPhoto(inputId,key){
+  $(inputId).addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0];if(!f)return;
+    compress(f).then(function(u){photos[key]=u;renderDrops()}).catch(function(){toast('Foto tidak dapat dibaca. Coba foto lain.')});
+    e.target.value='';
+  });
+}
+
+/* ---------- helpers for lists ---------- */
+function badge(cls,t){return '<span class="badge b-'+cls+'">'+esc(t)+'</span>'}
+var CLS_ABS={'Hadir Piket':'ok','Izin':'warn','Sakit':'warn','Tukar Piket':'info','Tidak Hadir':'bad'};
+var CLS_IZIN={'Sakit':'warn','Izin':'info','Alpha':'bad','Pulang Cepat':'warn'};
+var CLS_GURU={'Hadir':'ok','Terlambat':'warn','Tugas Luar':'info','Sakit':'bad','Izin':'bad','Tanpa Keterangan':'bad'};
+function delBtn(coll,id){return '<button type="button" class="del" data-del="'+coll+':'+esc(id)+'">Hapus</button>'}
+function sortDesc(a,b){return (b.tgl+(b.jam||b.masuk||'')+b.id)>(a.tgl+(a.jam||a.masuk||'')+a.id)?1:-1}
+
+/* ---------- renders ---------- */
+function guruNames(){
+  var set={};
+  Object.keys(state.schedule).forEach(function(d){splitNames(state.schedule[d]).forEach(function(n){set[n]=1})});
+  state.guru.forEach(function(g){set[g.nama]=1});
+  state.absen.forEach(function(g){set[g.nama]=1});
+  return Object.keys(set).filter(function(n){return n&&!/^Tim Piket/i.test(n)}).sort();
+}
+function splitNames(s){
+  try{return String(s).split(/;|(?<=\.),\s*/).map(function(x){return x.trim()}).filter(Boolean)}
+  catch(e){return String(s).split(';').map(function(x){return x.trim()}).filter(Boolean)}
+}
+function renderNames(){$('#dl-guru').innerHTML=guruNames().map(function(n){return '<option value="'+esc(n)+'">'}).join('')}
+
+var editSched=false;
+function renderSched(){
+  var today=HARI[new Date().getDay()];
+  $('#sched').innerHTML=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'].map(function(d){
+    var v=state.schedule[d]||'';
+    return '<div class="srow'+(d===today?' today':'')+'"><b>'+d+'</b>'+(editSched?'<input data-day="'+d+'" value="'+esc(v)+'" aria-label="Petugas hari '+d+'">':'<span>'+esc(v)+'</span>')+'</div>';
+  }).join('');
+  $('#sched-btn').textContent=editSched?'Simpan Jadwal':'Ubah Jadwal';
+  $('#sched-sub').textContent=editSched?'Ketik nama petugas per hari. Pisahkan beberapa guru dengan titik koma (;).':'Ketuk tombol Ubah untuk menyesuaikan daftar petugas piket';
+}
+function renderAbsen(){
+  var rows=state.absen.slice().sort(sortDesc).slice(0,15);
+  $('#l-absen').innerHTML=rows.length?rows.map(function(r){
+    return '<div class="item"><div class="row1"><h3>'+esc(r.nama)+'</h3>'+badge(CLS_ABS[r.status]||'info',r.status)+'</div><div class="meta">'+esc(hariOf(r.tgl))+', '+esc(fmt(r.tgl))+' &middot; '+esc(r.shift)+'</div>'+(safeImg(r.foto)?'<img src="'+safeImg(r.foto)+'" alt="Foto piket">':'')+delBtn('absen',r.id)+'</div>';
+  }).join(''):'<div class="empty">Belum ada riwayat absen petugas piket.</div>';
+}
+function renderIzin(){
+  var q=$('#i-q').value.trim().toLowerCase(),f=$('#i-f').value;
+  var rows=state.izin.filter(function(r){return (!f||r.status===f)&&(!q||(r.nama+' '+r.kelas).toLowerCase().indexOf(q)>-1)}).sort(sortDesc);
+  $('#l-izin').innerHTML=rows.length?rows.map(function(r){
+    return '<div class="item"><div class="row1"><h3>'+esc(r.nama)+' <span class="meta">&middot; '+esc(r.kelas)+'</span></h3>'+badge(CLS_IZIN[r.status]||'info',r.status)+'</div><div class="meta">'+esc(fmt(r.tgl))+'</div>'+(r.ket?'<p>'+esc(r.ket)+'</p>':'')+delBtn('izin',r.id)+'</div>';
+  }).join(''):'<div class="card empty">Belum ada data ketidakhadiran / izin siswa yang sesuai.</div>';
+}
+function renderGuru(){
+  var d=$('#g-tgl').value;
+  var day=state.guru.filter(function(r){return r.tgl===d});
+  function n(s){return day.filter(function(r){return s.indexOf(r.status)>-1}).length}
+  $('#g-stats').innerHTML=
+    '<div class="stat b-ok"><b>'+n(['Hadir'])+'</b>Hadir</div>'+
+    '<div class="stat b-warn"><b>'+n(['Terlambat'])+'</b>Terlambat</div>'+
+    '<div class="stat b-info"><b>'+n(['Tugas Luar'])+'</b>Tugas Luar</div>'+
+    '<div class="stat b-bad"><b>'+n(['Sakit','Izin','Tanpa Keterangan'])+'</b>Sakit/Izin/TK</div>';
+  var q=$('#g-q').value.trim().toLowerCase(),f=$('#g-f').value;
+  var rows=state.guru.filter(function(r){return (!f||r.status===f)&&(!q||r.nama.toLowerCase().indexOf(q)>-1)}).sort(sortDesc);
+  $('#l-guru').innerHTML=rows.length?rows.map(function(r){
+    return '<div class="item"><div class="row1"><h3>'+esc(r.nama)+'</h3>'+badge(CLS_GURU[r.status]||'info',r.status)+'</div><div class="meta">'+esc(fmt(r.tgl))+(r.jam?' &middot; pukul '+esc(r.jam):'')+'</div>'+(r.ket?'<p>'+esc(r.ket)+'</p>':'')+delBtn('guru',r.id)+'</div>';
+  }).join(''):'<div class="card empty">Belum ada data kehadiran guru yang tercatat.</div>';
+}
+function renderTamu(){
+  var q=$('#t-q').value.trim().toLowerCase();
+  var rows=state.tamu.filter(function(r){return !q||(r.nama+' '+r.inst+' '+r.perlu).toLowerCase().indexOf(q)>-1}).sort(sortDesc);
+  $('#l-tamu').innerHTML=rows.length?rows.map(function(r){
+    return '<div class="item"><div class="row1"><h3>'+esc(r.nama)+'</h3><span class="meta">'+esc(r.masuk||'')+(r.keluar?' - '+esc(r.keluar):'')+'</span></div><div class="meta">'+esc(r.inst)+' &middot; '+esc(fmt(r.tgl))+'</div><p>'+esc(r.perlu)+'</p>'+delBtn('tamu',r.id)+'</div>';
+  }).join(''):'<div class="card empty">Belum ada catatan tamu sekolah.</div>';
+}
+function renderKej(){
+  var q=$('#k-q').value.trim().toLowerCase();
+  var rows=state.kejadian.filter(function(r){return !q||(r.judul+' '+r.uraian).toLowerCase().indexOf(q)>-1}).sort(sortDesc);
+  $('#l-kej').innerHTML=rows.length?rows.map(function(r){
+    return '<div class="item"><div class="row1"><h3>'+esc(r.judul)+'</h3></div><div class="meta">'+esc(hariOf(r.tgl))+', '+esc(fmt(r.tgl))+'</div><p>'+esc(r.uraian)+'</p>'+(r.tindak?'<p class="meta">Tindak lanjut: '+esc(r.tindak)+'</p>':'')+(safeImg(r.foto)?'<img src="'+safeImg(r.foto)+'" alt="Dokumentasi kejadian">':'')+delBtn('kejadian',r.id)+'</div>';
+  }).join(''):'<div class="card empty">Belum ada catatan kejadian penting.</div>';
+}
+function renderAll(){renderNames();renderSched();renderAbsen();renderIzin();renderGuru();renderTamu();renderKej();renderDrops();renderReport()}
+
+/* ---------- report ---------- */
+function monthRows(arr,m,y){return arr.filter(function(r){var p=String(r.tgl).split('-');return +p[0]===y&&+p[1]-1===m}).sort(function(a,b){return (a.tgl+(a.jam||a.masuk||''))>(b.tgl+(b.jam||b.masuk||''))?1:-1})}
+function tbl(head,rows){
+  return '<table><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r,i){return '<tr><td>'+(i+1)+'</td>'+r.map(function(c){return '<td>'+esc(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table>';
+}
+function reportBody(){
+  var m=+$('#r-bln').value,y=+$('#r-thn').value,s=state.school;
+  var nama=s.nama||'NAMA SEKOLAH',out='';
+  out+='<div class="rep-head"><small>LAPORAN PELAKSANAAN PIKET HARIAN SEKOLAH</small><strong>'+esc(nama.toUpperCase())+'</strong><span>'+esc(s.alamat||'Alamat sekolah belum diisi')+'</span></div>';
+  out+='<div class="rep-title">Rekapitulasi Kehadiran Guru, Buku Tamu &amp; Kejadian<small>Periode: Bulan '+BULAN[m]+' '+y+'</small></div>';
+  var no=0;
+  function sec(title,count,unit,html,none){no++;out+='<div class="rep-sec">'+no+'. '+title+' ('+count+' '+unit+')</div>'+(count?html:'<div class="rep-none">'+none+'</div>')}
+  if($('#c-guru').checked){var g=monthRows(state.guru,m,y);sec('Rekap Kehadiran Guru',g.length,'catatan',tbl(['No','Tanggal','Nama Guru','Jam','Status','Keterangan'],g.map(function(r){return [fmt(r.tgl),r.nama,r.jam||'-',r.status,r.ket||'-']})),'Tidak ada data kehadiran guru pada periode ini.')}
+  if($('#c-tamu').checked){var t=monthRows(state.tamu,m,y);sec('Rekap Buku Tamu Sekolah',t.length,'kunjungan',tbl(['No','Tanggal','Nama Tamu','Instansi','Masuk - Keluar','Keperluan'],t.map(function(r){return [fmt(r.tgl),r.nama,r.inst,(r.masuk||'-')+' - '+(r.keluar||'-'),r.perlu]})),'Tidak ada data kunjungan tamu pada periode ini.')}
+  if($('#c-kej').checked){var k=monthRows(state.kejadian,m,y);sec('Catatan Kejadian Penting &amp; Dokumentasi',k.length,'kejadian',k.map(function(r){return '<div class="rep-ev"><b>'+esc(r.judul)+'</b><br><span>'+esc(hariOf(r.tgl))+', '+esc(fmt(r.tgl))+'</span><br>'+esc(r.uraian)+(r.tindak?'<br><i>Tindak lanjut: '+esc(r.tindak)+'</i>':'')+(safeImg(r.foto)?'<img src="'+safeImg(r.foto)+'" alt="Dokumentasi">':'')+'</div>'}).join(''),'Tidak ada catatan kejadian penting pada periode ini.')}
+  if($('#c-abs').checked){var a=monthRows(state.absen,m,y);sec('Absen Petugas Piket',a.length,'catatan',tbl(['No','Tanggal','Petugas','Shift','Status'],a.map(function(r){return [fmt(r.tgl),r.nama,r.shift,r.status]})),'Tidak ada data absen petugas piket pada periode ini.')}
+  if($('#c-izin').checked){var z=monthRows(state.izin,m,y);sec('Izin &amp; Ketidakhadiran Siswa',z.length,'siswa',tbl(['No','Tanggal','Nama Siswa','Kelas','Status','Keterangan'],z.map(function(r){return [fmt(r.tgl),r.nama,r.kelas,r.status,r.ket||'-']})),'Tidak ada data izin siswa pada periode ini.')}
+  out+='<div class="sign"><div>Mengetahui,<br><b>Kepala Sekolah</b><div class="sp"></div><u>'+esc(s.kepsek||'..............................')+'</u><br>'+esc(s.nipk?(/^nip/i.test(s.nipk)?s.nipk:'NIP. '+s.nipk):'NIP. ..............................')+'</div><div>Dicetak pada: '+esc(fmt(isoToday()))+'<br><b>Koordinator Piket</b><div class="sp"></div><u>'+esc(s.koor||'..............................')+'</u><br>'+esc(s.nipc?(/^nip/i.test(s.nipc)?s.nipc:'NIP. '+s.nipc):'NIP. ..............................')+'</div></div>';
+  return out;
+}
+function renderReport(){$('#paper').innerHTML=reportBody()}
+var PRINT_CSS='@page{size:A4 portrait;margin:14mm}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;color:#111;margin:0;padding:16px;font-size:12px}.bar{max-width:760px;margin:0 auto 12px;text-align:right}.bar button{font:700 13px Arial;padding:9px 16px;border:0;border-radius:6px;background:#0f766e;color:#fff;cursor:pointer}.doc{max-width:760px;margin:0 auto}.rep-head{text-align:center;border-bottom:2px solid #111;padding-bottom:8px;margin-bottom:12px}.rep-head small{display:block;font-size:11px;letter-spacing:.06em;font-weight:700}.rep-head strong{display:block;font-size:18px}.rep-head span{font-size:11px;color:#444}.rep-title{text-align:center;margin:10px 0 14px;font-size:13px;font-weight:800;text-decoration:underline;text-transform:uppercase}.rep-title small{display:block;font-weight:400;text-decoration:none;text-transform:none;font-size:12px;color:#333;margin-top:2px}.rep-sec{background:#e2e8f0;border-left:4px solid #0f766e;padding:6px 10px;font-size:12px;font-weight:800;margin:14px 0 8px;text-transform:uppercase;-webkit-print-color-adjust:exact;print-color-adjust:exact}.rep-none{font-size:12px;color:#666;padding-left:10px}table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #888;padding:4px 6px;text-align:left;vertical-align:top;word-break:break-word}th{background:#f1f5f9;-webkit-print-color-adjust:exact;print-color-adjust:exact}tr{break-inside:avoid}.rep-ev{border:1px solid #cbd5e1;padding:8px 10px;margin-bottom:8px;font-size:12px;break-inside:avoid}.rep-ev img{max-width:260px;max-height:190px;margin-top:6px;display:block}.sign{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;font-size:12px;margin-top:30px;break-inside:avoid}.sign .sp{height:60px}@media print{.bar{display:none}body{padding:0}}';
+function reportFile(){
+  var m=+$('#r-bln').value,y=+$('#r-thn').value;
+  return '<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Laporan Piket '+BULAN[m]+' '+y+'</title><style>'+PRINT_CSS+'</style></head><body><div class="bar"><button onclick="window.print()">Cetak / Simpan PDF</button></div><div class="doc">'+reportBody()+'</div></body></html>';
+}
+
+/* ---------- downloads ---------- */
+var dl=null;
+function saveFile(name,data,okMsg){
+  if(!dl){
+    /* Cadangan untuk berkas yang dibuka sendiri di peramban (di luar claude.ai). */
+    try{
+      var ext=name.split('.').pop(),mime=ext==='json'?'application/json':'text/html';
+      var blob=new Blob([data],{type:mime+';charset=utf-8'}),a=document.createElement('a');
+      a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+      toast(okMsg);
+    }catch(err){toast('Unduhan tidak tersedia di tampilan ini.')}
+    return;
+  }
+  dl.save({filename:name,data:data}).then(function(){toast(okMsg)}).catch(function(e){
+    var c=e&&e.code;
+    if(c==='declined')return;
+    toast(c==='host_unavailable'?'Aplikasi ini tidak dapat menyimpan berkas. Buka di peramban.':'Berkas belum tersimpan. Coba lagi.');
+  });
+}
+
+/* ---------- wiring ---------- */
+function setDates(){
+  var t=isoToday();
+  ['a-tgl','i-tgl','g-tgl','t-tgl','k-tgl'].forEach(function(id){$('#'+id).value=t});
+  $('#a-hari').value=hariOf(t);$('#k-hari').value=hariOf(t);
+  $('#g-jam').value=nowTime();$('#t-masuk').value=nowTime();
+  $('#datepill').textContent=HARI[new Date().getDay()]+', '+fmt(t);
+}
+function suggestToday(){
+  var d=hariOf($('#a-tgl').value);$('#a-hari').value=d;
+}
+function bind(){
+  bindPhoto('#a-foto','a');bindPhoto('#k-foto','k');
+  $('#a-tgl').addEventListener('change',suggestToday);
+  $('#k-tgl').addEventListener('change',function(){$('#k-hari').value=hariOf($('#k-tgl').value)});
+  $('#g-tgl').addEventListener('change',renderGuru);
+  document.querySelectorAll('.chips').forEach(function(box){
+    box.addEventListener('click',function(e){
+      var b=e.target.closest('.chip');if(!b)return;
+      var el=$('#'+box.dataset.target);el.value=b.textContent;el.focus();
+    });
+  });
+  ['i-q','i-f'].forEach(function(id){$('#'+id).addEventListener('input',renderIzin)});
+  ['g-q','g-f'].forEach(function(id){$('#'+id).addEventListener('input',renderGuru)});
+  $('#t-q').addEventListener('input',renderTamu);
+  $('#k-q').addEventListener('input',renderKej);
+
+  $('#f-absen').addEventListener('submit',function(e){
+    e.preventDefault();
+    state.absen.push({id:uid(),tgl:$('#a-tgl').value,nama:$('#a-nama').value.trim(),shift:$('#a-shift').value,status:$('#a-status').value,foto:photos.a});
+    if(save())toast('Absen piket tersimpan');
+    $('#a-nama').value='';photos.a='';renderDrops();renderAbsen();renderNames();
+  });
+  $('#f-izin').addEventListener('submit',function(e){
+    e.preventDefault();
+    state.izin.push({id:uid(),tgl:$('#i-tgl').value,status:$('#i-status').value,nama:$('#i-nama').value.trim(),kelas:$('#i-kelas').value.trim(),ket:$('#i-ket').value.trim()});
+    if(save())toast('Data izin siswa tersimpan');
+    $('#i-nama').value='';$('#i-ket').value='';renderIzin();
+  });
+  $('#f-guru').addEventListener('submit',function(e){
+    e.preventDefault();
+    state.guru.push({id:uid(),tgl:$('#g-tgl').value,jam:$('#g-jam').value,nama:$('#g-nama').value.trim(),status:$('#g-status').value,ket:$('#g-ket').value.trim()});
+    if(save())toast('Kehadiran guru tersimpan');
+    $('#g-nama').value='';$('#g-ket').value='';$('#g-jam').value=nowTime();renderGuru();renderNames();
+  });
+  $('#f-tamu').addEventListener('submit',function(e){
+    e.preventDefault();
+    state.tamu.push({id:uid(),tgl:$('#t-tgl').value,masuk:$('#t-masuk').value,keluar:$('#t-keluar').value,nama:$('#t-nama').value.trim(),inst:$('#t-inst').value.trim(),perlu:$('#t-perlu').value.trim()});
+    if(save())toast('Buku tamu tersimpan');
+    $('#t-nama').value='';$('#t-inst').value='';$('#t-perlu').value='';$('#t-keluar').value='';$('#t-masuk').value=nowTime();renderTamu();
+  });
+  $('#f-kej').addEventListener('submit',function(e){
+    e.preventDefault();
+    state.kejadian.push({id:uid(),tgl:$('#k-tgl').value,judul:$('#k-judul').value.trim(),uraian:$('#k-uraian').value.trim(),tindak:$('#k-tindak').value.trim(),foto:photos.k});
+    if(save())toast('Catatan kejadian tersimpan');
+    $('#k-judul').value='';$('#k-uraian').value='';$('#k-tindak').value='';photos.k='';renderDrops();renderKej();
+  });
+
+  $('#sched-btn').addEventListener('click',function(){
+    if(editSched){
+      document.querySelectorAll('#sched input[data-day]').forEach(function(i){state.schedule[i.dataset.day]=i.value.trim()});
+      if(save())toast('Jadwal piket tersimpan');
+      editSched=false;renderNames();
+    }else editSched=true;
+    renderSched();
+  });
+
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('.del');if(!b)return;
+    if(!b.classList.contains('sure')){
+      b.classList.add('sure');b.textContent='Ketuk lagi untuk menghapus';
+      setTimeout(function(){if(b.isConnected){b.classList.remove('sure');b.textContent='Hapus'}},3000);return;
+    }
+    var p=b.dataset.del.split(':'),coll=p[0],id=p.slice(1).join(':');
+    state[coll]=state[coll].filter(function(r){return r.id!==id});
+    save();renderAll();toast('Catatan dihapus');
+  });
+
+  $('#kop-btn').addEventListener('click',function(){
+    var box=$('#kop'),open=box.hidden;box.hidden=!open;this.setAttribute('aria-expanded',open?'true':'false');
+  });
+  var map={nama:'s-nama',alamat:'s-alamat',kepsek:'s-kepsek',nipk:'s-nipk',koor:'s-koor',nipc:'s-nipc'};
+  Object.keys(map).forEach(function(k){$('#'+map[k]).value=state.school[k]});
+  $('#kop-save').addEventListener('click',function(){
+    Object.keys(map).forEach(function(k){state.school[k]=$('#'+map[k]).value.trim()});
+    if(save())toast('Identitas kop sekolah tersimpan');renderReport();
+  });
+  $('#bk-dl').addEventListener('click',function(){
+    saveFile('backup-piket-digital-'+isoToday()+'.json',JSON.stringify(state),'Backup tersimpan');
+  });
+  $('#bk-up').addEventListener('click',function(){$('#bk-file').click()});
+  $('#bk-file').addEventListener('change',function(e){
+    var f=e.target.files&&e.target.files[0];if(!f)return;
+    var fr=new FileReader();
+    fr.onload=function(){
+      try{
+        var d=JSON.parse(fr.result);
+        if(!d||typeof d!=='object'||Array.isArray(d))throw new Error('x');
+        state=merge(fresh(),d);save();
+        Object.keys(map).forEach(function(k){$('#'+map[k]).value=state.school[k]});
+        renderAll();toast('Data berhasil dipulihkan');
+      }catch(err){toast('Berkas backup tidak valid')}
+    };
+    fr.readAsText(f);e.target.value='';
+  });
+  ['r-bln','r-thn','c-guru','c-tamu','c-kej','c-abs','c-izin'].forEach(function(id){$('#'+id).addEventListener('change',renderReport)});
+  $('#r-dl').addEventListener('click',function(){
+    var m=+$('#r-bln').value,y=+$('#r-thn').value;
+    saveFile('laporan-piket-'+BULAN[m].toLowerCase()+'-'+y+'.html',reportFile(),'Laporan tersimpan. Buka berkas lalu cetak.');
+  });
+}
+function fillPeriod(){
+  var d=new Date();
+  $('#r-bln').innerHTML=BULAN.map(function(b,i){return '<option value="'+i+'">'+b+'</option>'}).join('');
+  $('#r-bln').value=d.getMonth();
+  var ys='';for(var y=d.getFullYear()-2;y<=d.getFullYear()+1;y++)ys+='<option>'+y+'</option>';
+  $('#r-thn').innerHTML=ys;$('#r-thn').value=d.getFullYear();
+}
+
+load();buildTabs();fillPeriod();setDates();bind();renderAll();
+show(location.hash.slice(1)||'jadwal',false);
+if(memoryOnly)toast('Penyimpanan peramban diblokir. Unduh backup agar data aman.');
+(function(){
+  var c=window.claude;if(!c||!c.use)return;
+  c.use('downloads').then(function(d){dl=d}).catch(function(){});
+})();
+})();
+</script>
+<script>
+if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+}
+</script>
+
+</body></html>
