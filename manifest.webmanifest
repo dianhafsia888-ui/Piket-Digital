@@ -28,5 +28,12 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "display_override": [
+    "standalone"
+  ],
+  "categories": [
+    "education",
+    "productivity"
   ]
 }

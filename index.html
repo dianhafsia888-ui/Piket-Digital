@@ -27,14 +27,20 @@
   --ok-bg:#15392a; --ok-fg:#86e0ac; --warn-bg:#40300f; --warn-fg:#f3cd7a;
   --info-bg:#12384a; --info-fg:#8fd3ee; --bad-bg:#43191a; --bad-fg:#f5a3a3; --pur-bg:#35244d; --pur-fg:#cdb3f5;
   --head-bg:#2a1024; --head-bg2:#2a1024; --head-fg:#fff5fa; --gold:#c9a46c; --tink:#2a0f1c; --shadow:none; color-scheme:dark}
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+button,select,label.drop,.chip{touch-action:manipulation}
+html{overscroll-behavior-y:none}
+.tab:active,.chip:active,.hbtn:active{transform:scale(.96)}
+@keyframes pg-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.panel:not([hidden]){animation:pg-in .2s ease-out}
+@media (prefers-reduced-motion:reduce){.panel:not([hidden]){animation:none}}
 body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.45}
 .wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.top{background:var(--head-bg);border-bottom:3px solid var(--gold);color:var(--head-fg);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px}
+header.top{background:var(--head-bg);border-bottom:3px solid var(--gold);color:var(--head-fg);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:12px}
 header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{width:40px;height:40px;border-radius:11px;background:rgba(214,178,122,.14);border:1px solid rgba(214,178,122,.55);color:var(--gold);display:grid;place-items:center;flex:none}
 .logo svg{width:22px;height:22px}
-.ttl{flex:1;min-width:150px}
+.ttl{flex:1;min-width:0}
 .ttl h1{margin:0;font-size:17px;font-weight:800;letter-spacing:.01em}
 .ttl p{margin:0;font-size:12px;color:rgba(255,238,244,.78)}
 .hbtn{appearance:none;display:flex;align-items:center;gap:6px;border:1px solid rgba(214,178,122,.6);background:rgba(214,178,122,.12);color:var(--head-fg);font:700 12px var(--font);padding:8px 13px;border-radius:999px;cursor:pointer}
@@ -43,16 +49,16 @@ header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .linkbtn{appearance:none;background:none;border:0;padding:0;color:var(--accent);font:800 12px var(--font);text-decoration:underline;cursor:pointer}
 .btn.out{background:var(--bad-bg);color:var(--bad-fg)}
 .stat.st-one{background:var(--soft);color:var(--accent)}
-.datepill{font-size:12px;font-weight:700;padding:6px 12px;border:1px solid rgba(214,178,122,.6);color:#f3dfb9;border-radius:999px;white-space:nowrap}
+.datepill{font-size:12px;font-weight:600;color:#f3dfb9!important;letter-spacing:.02em}
 nav.tabs{background:var(--card);border-bottom:1px solid var(--line)}
-nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-top:10px;padding-bottom:10px}
-.tab{appearance:none;border:1px solid transparent;background:var(--tbg,var(--soft));color:var(--tfg,var(--accent));border-radius:12px;padding:9px 2px 8px;font:700 10.5px/1.2 var(--font);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:0;transition:background .15s,color .15s}
-.tab svg{width:21px;height:21px}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-top:8px;padding-bottom:8px}
+.tab{appearance:none;border:1px solid transparent;background:var(--tbg,var(--soft));color:var(--tfg,var(--accent));border-radius:12px;padding:8px 2px 7px;font:700 10.5px/1.2 var(--font);display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;min-width:0;transition:background .15s,color .15s}
+.tab svg{width:20px;height:20px}
 .tab span{max-width:100%;text-align:center;overflow-wrap:anywhere}
 .tab[aria-selected="true"]{background:var(--tfg,var(--accent));color:var(--tink);box-shadow:0 3px 10px rgba(0,0,0,.2)}
 input:focus,select:focus,textarea:focus{border-color:var(--accent)}
 .tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-main.wrap{padding-block:16px 40px;display:flex;flex-direction:column;gap:12px}
+main.wrap{padding-block:16px calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
 section.panel{display:flex;flex-direction:column;gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
 .card h2{margin:0;font-size:15px;font-weight:800}
@@ -155,6 +161,7 @@ body.authed .lock{display:none}
 .remember input{width:18px;height:18px;padding:0;accent-color:var(--accent)}
 .err{color:var(--bad-fg);background:var(--bad-bg);border-radius:8px;padding:9px 11px;font-size:12.5px;font-weight:700}
 .err[hidden]{display:none}
+#hm-date{display:none}
 .hero h2{margin:2px 0 0;font-size:19px;letter-spacing:-.01em}
 .pk{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .pk span{background:var(--soft);color:var(--accent);font-weight:700;font-size:12.5px;padding:5px 11px;border-radius:999px}
@@ -216,9 +223,8 @@ table.mx2 td:last-child{font-weight:800;color:var(--accent)}
 <header class="top">
   <div class="wrap">
     <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></div>
-    <div class="ttl"><h1>Piket Digital</h1><p>Sistem Pencatatan Piket Harian Sekolah</p></div>
+    <div class="ttl"><h1>Piket Digital</h1><p class="datepill" id="datepill"></p></div>
     <button class="hbtn" id="btn-out" type="button" aria-label="Keluar dari aplikasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Keluar</button>
-    <div class="datepill" id="datepill"></div>
   </div>
 </header>
 <nav class="tabs" aria-label="Menu piket">
