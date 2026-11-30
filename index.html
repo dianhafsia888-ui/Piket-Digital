@@ -5,7 +5,7 @@
 <title>Piket Digital</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Layout: satu kolom sempit (maks 640px), pita header berwarna, enam menu dua baris (3x2), kartu putih berisi formulir dan daftar. Tiap menu punya warna sendiri lewat --h (hue): mawar, anggrek, teal, emas, terakota, biru slate. */
+/* Layout: satu kolom sempit (maks 640px), header satu warna (plum), delapan menu dua baris (4x2), kartu putih berisi formulir dan daftar. */
 :root{
   --bg:#f7f2f5; --card:#ffffff; --fg:#2b1f27; --muted:#6e6068; --line:#e8dde3;
   --accent:#8a3a62; --accent-ink:#ffffff; --soft:#f5e8ef; --field:#fcf9fa;
@@ -27,34 +27,22 @@
   --ok-bg:#15392a; --ok-fg:#86e0ac; --warn-bg:#40300f; --warn-fg:#f3cd7a;
   --info-bg:#12384a; --info-fg:#8fd3ee; --bad-bg:#43191a; --bad-fg:#f5a3a3; --pur-bg:#35244d; --pur-fg:#cdb3f5;
   --head-bg:#4a1d35; --head-bg2:#6b2b4d; --head-fg:#fff5fa; --tink:#2a0f1c; --shadow:none; color-scheme:dark}
-body{--h:350}
-body[data-tab="jadwal"],.tab[data-tab="jadwal"]{--h:350}
-body[data-tab="izin"],.tab[data-tab="izin"]{--h:315}
-body[data-tab="guru"],.tab[data-tab="guru"]{--h:190}
-body[data-tab="tamu"],.tab[data-tab="tamu"]{--h:75}
-body[data-tab="kejadian"],.tab[data-tab="kejadian"]{--h:35}
-body[data-tab="laporan"],.tab[data-tab="laporan"]{--h:255}
-body[data-tab="home"],.tab[data-tab="home"]{--h:145}
-@supports (color:oklch(0.5 0.1 100)){
-  body{--accent:oklch(.46 .12 var(--h));--soft:oklch(.955 .03 var(--h));--head-bg:oklch(.36 .1 var(--h));--head-bg2:oklch(.47 .12 calc(var(--h) + 22))}
-  .tab{--tfg:oklch(.45 .12 var(--h));--tbg:oklch(.955 .03 var(--h))}
-  @media (prefers-color-scheme:dark){
-    :root:not([data-theme="light"]) body{--accent:oklch(.78 .11 var(--h));--soft:oklch(.29 .05 var(--h));--head-bg:oklch(.3 .08 var(--h));--head-bg2:oklch(.4 .1 calc(var(--h) + 22))}
-    :root:not([data-theme="light"]) .tab{--tfg:oklch(.8 .11 var(--h));--tbg:oklch(.29 .05 var(--h))}
-  }
-  :root[data-theme="dark"] body{--accent:oklch(.78 .11 var(--h));--soft:oklch(.29 .05 var(--h));--head-bg:oklch(.3 .08 var(--h));--head-bg2:oklch(.4 .1 calc(var(--h) + 22))}
-  :root[data-theme="dark"] .tab{--tfg:oklch(.8 .11 var(--h));--tbg:oklch(.29 .05 var(--h))}
-}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14px;line-height:1.45}
 .wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.top{background:linear-gradient(135deg,var(--head-bg),var(--head-bg2));color:var(--head-fg);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px}
+header.top{background:var(--head-bg);color:var(--head-fg);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:14px}
 header.top .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .logo{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
 .logo svg{width:22px;height:22px}
 .ttl{flex:1;min-width:150px}
 .ttl h1{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em}
 .ttl p{margin:0;font-size:12px;opacity:.85}
+.hbtn{appearance:none;display:flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);color:var(--head-fg);font:700 12px var(--font);padding:8px 13px;border-radius:999px;cursor:pointer}
+.hbtn svg{width:15px;height:15px}
+.hbtn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.linkbtn{appearance:none;background:none;border:0;padding:0;color:var(--accent);font:800 12px var(--font);text-decoration:underline;cursor:pointer}
+.btn.out{background:var(--bad-bg);color:var(--bad-fg)}
+.stat.st-one{background:var(--soft);color:var(--accent)}
 .datepill{font-size:12px;font-weight:700;padding:6px 12px;border:1px solid rgba(255,255,255,.4);border-radius:999px;white-space:nowrap}
 nav.tabs{background:var(--card);border-bottom:1px solid var(--line)}
 nav.tabs .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-top:10px;padding-bottom:10px}
@@ -130,7 +118,7 @@ input::placeholder,textarea::placeholder{color:var(--muted);opacity:.8}
 .tab.out:hover{color:var(--bad-fg)}
 body:not(.authed) header.top,body:not(.authed) nav.tabs,body:not(.authed) main.wrap{display:none}
 body.authed .lock{display:none}
-.lock{--head-bg:#6e2b4d;--head-bg2:#8a3a62;--accent:#7a2f52;--accent-ink:#fff;position:fixed;inset:0;z-index:100;overflow:auto;background:linear-gradient(160deg,var(--head-bg),var(--head-bg2));display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lock{--head-bg:#6e2b4d;--head-bg2:#8a3a62;--accent:#7a2f52;--accent-ink:#fff;position:fixed;inset:0;z-index:100;overflow:auto;background:var(--head-bg);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .lock-card{width:100%;max-width:380px;background:var(--card);border-radius:18px;padding:26px 22px;box-shadow:0 14px 40px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:14px}
 .lock-logo{width:54px;height:54px;border-radius:15px;background:var(--head-bg);color:#fff;display:grid;place-items:center;align-self:center}
 .lock-logo svg{width:28px;height:28px}
@@ -202,6 +190,7 @@ table.mx2 td:last-child{font-weight:800;color:var(--accent)}
   <div class="wrap">
     <div class="logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg></div>
     <div class="ttl"><h1>Piket Digital</h1><p>Sistem Pencatatan Piket Harian Sekolah</p></div>
+    <button class="hbtn" id="btn-out" type="button" aria-label="Keluar dari aplikasi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>Keluar</button>
     <div class="datepill" id="datepill"></div>
   </div>
 </header>
@@ -346,28 +335,8 @@ table.mx2 td:last-child{font-weight:800;color:var(--accent)}
 <!-- 6. REKAP LAPORAN -->
 <section class="panel" id="p-laporan" role="tabpanel" hidden>
   <div class="card">
-    <div class="chead"><div><h2>Pengaturan Rekap &amp; Cetak</h2><p class="sub">Laporan A4 dalam bentuk PDF, bisa dikirim langsung ke Drive</p></div><button class="btn ghost" id="kop-btn" type="button" aria-expanded="false">Kop &amp; Backup</button></div>
-    <div class="hidden-tools" id="kop" hidden>
-      <div class="field"><label for="s-nama">Nama Satuan Pendidikan / Sekolah</label><input id="s-nama"></div>
-      <div class="field"><label for="s-alamat">Alamat Sekolah</label><input id="s-alamat"></div>
-      <div class="two">
-        <div class="field"><label for="s-kepsek">Nama Kepala Sekolah</label><input id="s-kepsek"></div>
-        <div class="field"><label for="s-nipk">NIP Kepala Sekolah</label><input id="s-nipk"></div>
-        <div class="field"><label for="s-koor">Nama Koordinator Piket</label><input id="s-koor"></div>
-        <div class="field"><label for="s-nipc">NIP Koordinator Piket</label><input id="s-nipc"></div>
-      </div>
-      <button class="btn" id="kop-save" type="button">Simpan Identitas Kop Sekolah</button>
-      <div class="lbl">Ubah Kata Sandi Login:</div>
-      <div class="two">
-        <div class="field"><label for="pw-old">Kata sandi lama</label><input id="pw-old" type="password" autocomplete="current-password"></div>
-        <div class="field"><label for="pw-new">Kata sandi baru</label><input id="pw-new" type="password" autocomplete="new-password"></div>
-      </div>
-      <button class="btn ghost" id="pw-save" type="button" style="width:100%">Simpan Kata Sandi Baru</button>
-      <div class="lbl">Cadangkan &amp; Pulihkan Data (JSON):</div>
-      <div class="two"><button class="btn ghost" id="bk-dl" type="button" style="width:100%">Unduh Backup (.JSON)</button><button class="btn ghost" id="bk-up" type="button" style="width:100%">Pulihkan File (.JSON)</button></div>
-      <input type="file" id="bk-file" accept=".json,application/json" hidden>
-      <p class="note" id="bk-note">Data tersimpan di peramban perangkat ini. Unduh backup secara berkala agar aman.</p>
-    </div>
+    <div class="chead"><div><h2>Pengaturan Rekap &amp; Cetak</h2><p class="sub">Laporan A4 dalam bentuk PDF, bisa dikirim langsung ke Drive</p></div></div>
+    <p class="note">Nama sekolah, kepala sekolah, dan koordinator piket diisi di menu <button type="button" class="linkbtn" data-go="setting">Setting</button>.</p>
     <div class="grid" style="margin-top:12px">
       <div class="field"><label for="r-bln">Bulan Laporan</label><select id="r-bln"></select></div>
       <div class="field"><label for="r-thn">Tahun</label><select id="r-thn"></select></div>
@@ -385,6 +354,42 @@ table.mx2 td:last-child{font-weight:800;color:var(--accent)}
     </div>
   </div>
   <div class="paper" id="paper" aria-label="Pratinjau laporan"></div>
+</section>
+
+<!-- 7. SETTING -->
+<section class="panel" id="p-setting" role="tabpanel" hidden>
+  <div class="card">
+    <div class="chead"><div><h2>Akun Login</h2><p class="sub">Ubah nama pengguna dan kata sandi untuk masuk</p></div></div>
+    <form class="grid" id="f-akun" autocomplete="off">
+      <div class="field full"><label for="ak-user">Nama pengguna</label><input id="ak-user" autocapitalize="none" autocorrect="off" spellcheck="false"></div>
+      <div class="field full"><label for="ak-old">Kata sandi saat ini <span class="req">*</span></label><input id="ak-old" type="password" autocomplete="current-password" required></div>
+      <div class="field"><label for="ak-new">Kata sandi baru</label><input id="ak-new" type="password" autocomplete="new-password" placeholder="Kosongkan jika tetap"></div>
+      <div class="field"><label for="ak-new2">Ulangi kata sandi baru</label><input id="ak-new2" type="password" autocomplete="new-password"></div>
+      <div class="full"><button class="btn" type="submit">Simpan Perubahan Akun</button></div>
+    </form>
+  </div>
+  <div class="card">
+    <div class="chead"><div><h2>Identitas Kop Sekolah</h2><p class="sub">Dipakai pada kop dan tanda tangan laporan PDF</p></div></div>
+    <div class="grid">
+      <div class="field full"><label for="s-nama">Nama Satuan Pendidikan / Sekolah</label><input id="s-nama"></div>
+      <div class="field full"><label for="s-alamat">Alamat Sekolah</label><input id="s-alamat"></div>
+      <div class="field"><label for="s-kepsek">Nama Kepala Sekolah</label><input id="s-kepsek"></div>
+      <div class="field"><label for="s-nipk">NIP Kepala Sekolah</label><input id="s-nipk"></div>
+      <div class="field"><label for="s-koor">Nama Koordinator Piket</label><input id="s-koor"></div>
+      <div class="field"><label for="s-nipc">NIP Koordinator Piket</label><input id="s-nipc"></div>
+      <div class="full"><button class="btn" id="kop-save" type="button">Simpan Identitas Kop Sekolah</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="chead"><div><h2>Cadangkan &amp; Pulihkan Data</h2><p class="sub">Simpan salinan data sebagai berkas JSON</p></div></div>
+    <div class="two"><button class="btn ghost" id="bk-dl" type="button" style="width:100%">Unduh Backup (.JSON)</button><button class="btn ghost" id="bk-up" type="button" style="width:100%">Pulihkan File (.JSON)</button></div>
+    <input type="file" id="bk-file" accept=".json,application/json" hidden>
+    <p class="note" id="bk-note" style="margin:10px 0 0">Data tersimpan di peramban perangkat ini. Unduh backup secara berkala agar aman.</p>
+  </div>
+  <div class="card">
+    <div class="chead"><div><h2>Keluar</h2><p class="sub">Kunci aplikasi dan kembali ke layar masuk</p></div></div>
+    <button class="btn out" id="btn-out2" type="button">Keluar dari Aplikasi</button>
+  </div>
 </section>
 
 </main>
@@ -414,7 +419,8 @@ var TABS=[
  ['guru','Rekap Guru','<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'],
  ['tamu','Buku Tamu','<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V22h16"/>'],
  ['kejadian','Kejadian','<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>'],
- ['laporan','Rekap Laporan','<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>']
+ ['laporan','Rekap Laporan','<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>'],
+ ['setting','Setting','<path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>']
 ];
 var CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>';
 
@@ -459,8 +465,8 @@ function toast(msg){var t=$('#toast');t.textContent=msg;t.hidden=false;clearTime
 function buildTabs(){
   $('#tabs').innerHTML=TABS.map(function(t){
     return '<button class="tab" role="tab" type="button" data-tab="'+t[0]+'" id="tab-'+t[0]+'" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+t[2]+'</svg><span>'+t[1]+'</span></button>';
-  }).join('')+'<button class="tab out" type="button" id="tab-out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span>Keluar</span></button>';
-  $('#tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(!b)return;if(b.id==='tab-out'){logout();return}show(b.dataset.tab,true)});
+  }).join('');
+  $('#tabs').addEventListener('click',function(e){var b=e.target.closest('.tab');if(!b)return;show(b.dataset.tab,true)});
 }
 function show(name,push){
   if(!TABS.some(function(t){return t[0]===name}))name='home';
@@ -473,6 +479,7 @@ function show(name,push){
   if(push&&location.hash!=='#'+name){try{location.hash=name}catch(e){}}
   if(name==='laporan')renderReport();
   if(name==='home')renderHome();
+  if(name==='setting')$('#ak-user').value=curUser();
 }
 window.addEventListener('hashchange',function(){show(location.hash.slice(1),false)});
 
@@ -641,7 +648,7 @@ function renderHome(){
   var now=new Date(),t=isoToday(),hr=now.getHours();
   var sap=hr<11?'Selamat pagi':hr<15?'Selamat siang':hr<18?'Selamat sore':'Selamat malam';
   $('#hm-date').textContent=HARI[now.getDay()]+', '+fmt(t);
-  $('#hm-greet').textContent=sap+', Hendri';
+  $('#hm-greet').textContent=sap+', '+nice(curUser());
   var hari=HARI[now.getDay()],names=state.schedule[hari],abs=state.absen.filter(function(r){return r.tgl===t});
   var h='<div class="sub" style="margin-top:10px">Petugas piket hari ini</div>';
   h+=names?'<div class="pk">'+splitNames(names).map(function(n){return '<span>'+esc(n)+'</span>'}).join('')+'</div>':'<p class="note" style="margin:6px 0 10px">Tidak ada jadwal piket hari ini ('+esc(hari)+').</p>';
@@ -650,10 +657,10 @@ function renderHome(){
   $('#hm-piket').innerHTML=h;
   function cnt(a,f){return a.filter(function(r){return r.tgl===t&&(!f||f(r))}).length}
   $('#hm-stats').innerHTML=
-    '<div class="stat b-ok"><b>'+cnt(state.guru,function(r){return r.status==='Hadir'||r.status==='Terlambat'})+'</b>Guru Hadir</div>'+
-    '<div class="stat b-warn"><b>'+cnt(state.izin)+'</b>Siswa Izin</div>'+
-    '<div class="stat b-info"><b>'+cnt(state.tamu)+'</b>Tamu</div>'+
-    '<div class="stat b-bad"><b>'+cnt(state.kejadian)+'</b>Kejadian</div>';
+    '<div class="stat st-one"><b>'+cnt(state.guru,function(r){return r.status==='Hadir'||r.status==='Terlambat'})+'</b>Guru Hadir</div>'+
+    '<div class="stat st-one"><b>'+cnt(state.izin)+'</b>Siswa Izin</div>'+
+    '<div class="stat st-one"><b>'+cnt(state.tamu)+'</b>Tamu</div>'+
+    '<div class="stat st-one"><b>'+cnt(state.kejadian)+'</b>Kejadian</div>';
   var m=+$('#hm-bln').value,y=+$('#hm-thn').value;
   $('#hm-mx').innerHTML=mxHtml(guruMatrix(m,y),m,y);
   $('#hm-mx2').innerHTML=mx2Html(siswaMatrix(m,y),m,y);
@@ -958,6 +965,8 @@ function pdfBytes(){try{return buildPdf()}catch(e){toast('PDF gagal dibuat. Coba
 
 /* ---------- login ---------- */
 var AUTH_USER='hendri',AUTH_DEF='1stwzfdzvwf',memSess=false;
+function curUser(){try{return localStorage.getItem('piket-user-v1')||AUTH_USER}catch(e){return AUTH_USER}}
+function nice(u){u=String(u);return u.charAt(0).toUpperCase()+u.slice(1)}
 function hh(str){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
 function passHash(u,p){return hh('piket-digital|'+String(u).toLowerCase()+'|'+p)}
 function curHash(){try{return localStorage.getItem('piket-pass-v1')||AUTH_DEF}catch(e){return AUTH_DEF}}
@@ -977,17 +986,25 @@ function initAuth(){
   $('#f-login').addEventListener('submit',function(e){
     e.preventDefault();
     var u=$('#l-user').value.trim(),p=$('#l-pass').value;
-    if(u.toLowerCase()===AUTH_USER&&passHash(u,p)===curHash()){
+    if(u.toLowerCase()===curUser().toLowerCase()&&passHash(curUser(),p)===curHash()){
       $('#l-err').hidden=true;sessSet(true,$('#l-ingat').checked);setAuthed(true);show('home',true);window.scrollTo(0,0);
     }else{$('#l-err').hidden=false;$('#l-pass').value='';$('#l-pass').focus()}
   });
-  $('#pw-save').addEventListener('click',function(){
-    var o=$('#pw-old').value,n=$('#pw-new').value;
-    if(passHash(AUTH_USER,o)!==curHash()){toast('Kata sandi lama salah');return}
-    if(n.length<4){toast('Kata sandi baru minimal 4 karakter');return}
-    try{localStorage.setItem('piket-pass-v1',passHash(AUTH_USER,n));$('#pw-old').value='';$('#pw-new').value='';toast('Kata sandi diperbarui')}
-    catch(err){toast('Kata sandi tidak dapat disimpan di perangkat ini')}
+  $('#f-akun').addEventListener('submit',function(e){
+    e.preventDefault();
+    var u=$('#ak-user').value.trim().replace(/\s+/g,''),o=$('#ak-old').value,n=$('#ak-new').value,n2=$('#ak-new2').value;
+    if(passHash(curUser(),o)!==curHash()){toast('Kata sandi saat ini salah');return}
+    if(u.length<3){toast('Nama pengguna minimal 3 karakter');return}
+    if(n&&n.length<4){toast('Kata sandi baru minimal 4 karakter');return}
+    if(n!==n2){toast('Ulangi kata sandi baru dengan sama persis');return}
+    try{
+      localStorage.setItem('piket-user-v1',u);localStorage.setItem('piket-pass-v1',passHash(u,n||o));
+      $('#ak-old').value='';$('#ak-new').value='';$('#ak-new2').value='';$('#ak-user').value=u;
+      toast('Akun diperbarui. Pakai data baru saat masuk berikutnya.');renderHome();
+    }catch(err){toast('Akun tidak dapat disimpan di perangkat ini')}
   });
+  $('#btn-out').addEventListener('click',logout);
+  $('#btn-out2').addEventListener('click',logout);
 }
 
 /* ---------- downloads ---------- */
@@ -1089,9 +1106,6 @@ function bind(){
     save();renderAll();toast('Catatan dihapus');
   });
 
-  $('#kop-btn').addEventListener('click',function(){
-    var box=$('#kop'),open=box.hidden;box.hidden=!open;this.setAttribute('aria-expanded',open?'true':'false');
-  });
   var map={nama:'s-nama',alamat:'s-alamat',kepsek:'s-kepsek',nipk:'s-nipk',koor:'s-koor',nipc:'s-nipc'};
   Object.keys(map).forEach(function(k){$('#'+map[k]).value=state.school[k]});
   $('#kop-save').addEventListener('click',function(){
